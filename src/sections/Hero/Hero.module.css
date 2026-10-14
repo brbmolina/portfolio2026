@@ -1,0 +1,30 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 70vh;
+  padding-block: 4rem;
+}
+
+.role {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.name {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.tagline {
+  max-width: 30ch;
+  font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+}
+
+.about {
+  max-width: 60ch;
+  margin-top: 1.5rem;
+  color: var(--muted);
+}
