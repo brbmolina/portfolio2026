@@ -19,7 +19,10 @@ export interface TextSpan {
 }
 
 /** Bloques del contenido de un proyecto, en el orden en que aparecen en su index.md */
-export type ProjectBlock = { type: 'text'; spans: TextSpan[] } | { type: 'image'; src: string; alt: string }
+export type ProjectBlock =
+  | { type: 'text'; spans: TextSpan[] }
+  | { type: 'image'; src: string; alt: string }
+  | { type: 'video'; src: string; alt: string }
 
 /** Un proyecto; se escribe en src/content/projects/<slug>/index.md */
 export interface Project {
@@ -36,6 +39,6 @@ export interface Project {
   order: number
   /** Imagen de portada; sin ella la tarjeta muestra un candado */
   cover?: string
-  /** Texto e imágenes del caso, en orden */
+  /** Texto, imágenes y videos del caso, en orden */
   blocks: ProjectBlock[]
 }

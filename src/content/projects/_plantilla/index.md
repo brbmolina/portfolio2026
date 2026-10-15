@@ -19,6 +19,9 @@ cover: ./cover.png
      - Párrafos de texto, separados por una línea en blanco.
      - Imágenes, cada una sola en su propio párrafo: ![descripción](./archivo.png)
        Siempre se muestran a ancho completo.
+     - Videos, igual que las imágenes: ![descripción](./prototipo.mp4)
+       Se reproducen solos, en bucle y sin sonido. Usa .mp4 (H.264), idealmente
+       de menos de 10 MB.
      - Dentro del texto puedes usar **negrita**, *cursiva* y [enlaces](https://ejemplo.com).
   Lo que está entre estos símbolos de comentario no se publica.
 -->

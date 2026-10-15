@@ -32,14 +32,16 @@ src/content/projects/
 3. Escribe el contenido. Se muestra en el mismo orden del archivo, de arriba hacia abajo:
    - párrafos de texto separados por una línea en blanco (admiten **negrita**, *cursiva* y enlaces)
    - imágenes, cada una en su propio párrafo: `![descripción](./archivo.png)`, siempre a ancho completo
+   - videos, igual que las imágenes: `![descripción](./prototipo.mp4)`. Se reproducen solos, en bucle
+     y sin sonido mientras están a la vista. Usa `.mp4` (H.264) de menos de 10 MB
    - lo que esté entre `<!--` y `-->` es una nota y no se publica
 
 Para revisar el orden sin abrir el sitio, usa la vista previa de Markdown de VS Code (`Cmd+Shift+V`).
 Con `npm run dev` corriendo, el modal del proyecto se actualiza al guardar.
 
 `plugins/projectContent.ts` valida cada archivo al compilar: el build falla si falta un campo, si el
-`icon` no existe o si una imagen no está en la carpeta, y avisa si una imagen de la carpeta no se usa
-o no tiene descripción.
+`icon` no existe, si una imagen o video no está en la carpeta o si un video es `.mov`, y avisa si un
+archivo de la carpeta no se usa, si no tiene descripción o si un video pesa más de 10 MB.
 
 ## Arquitectura
 

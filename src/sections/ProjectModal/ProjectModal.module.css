@@ -111,7 +111,7 @@
   height: 51.546px;
 }
 
-/* Imagen del caso: siempre a ancho completo, sobre la tarjeta gris del diseño */
+/* Imagen o video del caso: siempre a ancho completo, sobre la tarjeta gris del diseño */
 .image {
   display: block;
   width: 100%;

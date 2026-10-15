@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from 'node:fs'
+import { existsSync, readdirSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'
 import type { Plugin } from 'vite'
 import { FLOWER_NAMES } from '../src/components/flowers/names'
@@ -10,12 +10,19 @@ import { FLOWER_NAMES } from '../src/components/flowers/names'
  *
  * Validaciones:
  * - error: falta un campo obligatorio, `icon` no existe, `order` no es un número,
- *   una imagen referenciada no existe o comparte párrafo con texto
- * - aviso: una imagen de la carpeta no se usa, o una imagen no tiene texto alternativo
+ *   una imagen o video referenciado no existe, comparte párrafo con texto o es .mov/.avi
+ * - aviso: una imagen o video de la carpeta no se usa, no tiene descripción,
+ *   o un video pesa más de 10 MB
+ *
+ * Los videos (.mp4, .webm) se escriben igual que una imagen: ![descripción](./video.mp4)
  */
 
 const PROJECT_FILE = /\/src\/content\/projects\/([^/]+)\/index\.md$/
 const IMAGE_EXTENSIONS = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.svg'])
+const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm'])
+/** Formatos de video que no todos los navegadores reproducen: se pide exportarlos como MP4 */
+const UNSUPPORTED_VIDEO = new Set(['.mov', '.avi', '.mkv', '.m4v'])
+const MAX_VIDEO_MB = 10
 const REQUIRED_FIELDS = ['title', 'company', 'period', 'icon', 'order'] as const
 
 interface Span {
@@ -60,20 +67,20 @@ export function projectContent(): Plugin {
       const order = Number(fields.order)
       if (!Number.isFinite(order)) fail(`order debe ser un número (está "${fields.order}")`)
 
-      // ---------- Imágenes ----------
+      // ---------- Imágenes y videos ----------
       const imports: string[] = []
       const used = new Set<string>()
-      const importImage = (path: string, where: string) => {
+      const importAsset = (path: string, where: string) => {
         if (!path.startsWith('./')) fail(`${where}: la ruta "${path}" debe empezar con ./ (imagen en la misma carpeta)`)
         const absolute = join(dir, path)
-        if (!existsSync(absolute)) fail(`${where}: no existe la imagen "${path}" en la carpeta del proyecto`)
+        if (!existsSync(absolute)) fail(`${where}: no existe "${path}" en la carpeta del proyecto`)
         used.add(basename(absolute))
         const name = `image${imports.length}`
         imports.push(`import ${name} from ${JSON.stringify(path)}`)
         return name
       }
 
-      const cover = fields.cover ? importImage(fields.cover, 'cover') : undefined
+      const cover = fields.cover ? importAsset(fields.cover, 'cover') : undefined
 
       // ---------- Cuerpo: párrafos de texto e imágenes ----------
       const body = source
@@ -86,15 +93,26 @@ export function projectContent(): Plugin {
         const block = raw.trim()
         if (!block) continue
 
-        const image = block.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)
-        if (image) {
-          const [, alt, path] = image
-          if (!alt.trim()) warn(`la imagen "${path}" no tiene texto alternativo: escríbelo entre los corchetes ![así](${path})`)
-          blocks.push(`{ type: 'image', src: ${importImage(path, 'imagen')}, alt: ${JSON.stringify(alt.trim())} }`)
+        const media = block.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/)
+        if (media) {
+          const [, alt, path] = media
+          const extension = extname(path).toLowerCase()
+          if (UNSUPPORTED_VIDEO.has(extension)) {
+            fail(`el video "${path}" es ${extension}, que no todos los navegadores reproducen; expórtalo como .mp4 (H.264)`)
+          }
+          const isVideo = VIDEO_EXTENSIONS.has(extension)
+          const kind = isVideo ? 'video' : 'imagen'
+          if (!alt.trim()) warn(`${isVideo ? 'el video' : 'la imagen'} "${path}" no tiene descripción: escríbela entre los corchetes ![así](${path})`)
+          const src = importAsset(path, kind)
+          if (isVideo) {
+            const mb = statSync(join(dir, path)).size / 1024 / 1024
+            if (mb > MAX_VIDEO_MB) warn(`el video "${path}" pesa ${mb.toFixed(1)} MB; conviene comprimirlo a menos de ${MAX_VIDEO_MB} MB (ej. con HandBrake)`)
+          }
+          blocks.push(`{ type: '${isVideo ? 'video' : 'image'}', src: ${src}, alt: ${JSON.stringify(alt.trim())} }`)
           continue
         }
         if (/!\[[^\]]*\]\([^)]*\)/.test(block)) {
-          fail(`cada imagen debe ir sola en su propio párrafo, separada del texto por una línea en blanco:\n${block}`)
+          fail(`cada imagen o video debe ir solo en su propio párrafo, separado del texto por una línea en blanco:\n${block}`)
         }
 
         const text = block.split(/\r?\n/).map((line) => line.trim()).join(' ')
@@ -103,8 +121,10 @@ export function projectContent(): Plugin {
 
       // Imágenes que están en la carpeta pero no se usan
       for (const entry of readdirSync(dir)) {
-        if (IMAGE_EXTENSIONS.has(extname(entry).toLowerCase()) && !used.has(entry)) {
-          warn(`la imagen "${entry}" está en la carpeta pero no se usa en el texto ni como cover`)
+        const extension = extname(entry).toLowerCase()
+        const isMedia = IMAGE_EXTENSIONS.has(extension) || VIDEO_EXTENSIONS.has(extension) || UNSUPPORTED_VIDEO.has(extension)
+        if (isMedia && !used.has(entry)) {
+          warn(`el archivo "${entry}" está en la carpeta pero no se usa en el texto ni como cover`)
         }
       }
 

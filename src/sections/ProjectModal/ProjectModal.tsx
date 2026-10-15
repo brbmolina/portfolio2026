@@ -5,6 +5,7 @@ import type { Project, TextSpan } from '@/content/types'
 import { useModal } from '@/components/modal/useModal'
 import closeIcon from '@/assets/figma/close-round.svg'
 import lock from '@/assets/figma/lock.svg'
+import { ProjectVideo } from './ProjectVideo'
 import styles from './ProjectModal.module.css'
 
 interface Props {
@@ -60,11 +61,13 @@ export function ProjectModal({ project, onClose }: Props) {
               )}
             </div>
 
-            {/* Contenido del caso: texto e imágenes en el orden de su index.md */}
+            {/* Contenido del caso: texto, imágenes y videos en el orden de su index.md */}
             {project.blocks.length > 0 ? (
               project.blocks.map((block, i) =>
                 block.type === 'image' ? (
                   <img key={i} src={block.src} alt={block.alt} className={styles.image} loading="lazy" />
+                ) : block.type === 'video' ? (
+                  <ProjectVideo key={i} src={block.src} alt={block.alt} />
                 ) : (
                   <p key={i} className={styles.text}>
                     <Spans spans={block.spans} />

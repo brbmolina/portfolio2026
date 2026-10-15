@@ -1,5 +1,5 @@
 ---
-title: Redesigning catalog for merchants
+title: Enhancing menu experience for Merchants
 company: Uber Eats Manager - Uber
 period: 2025 - 2026
 icon: clover
@@ -8,3 +8,10 @@ cover: ./cover.png
 ---
 
 <!-- Contenido pendiente: escribe aquí el texto y las imágenes del caso (ver _plantilla) -->
+
+Texto sobre el prototipo.
+
+![Prototipo del nuevo flujo de opciones](./prototipo1.mp4)
+
+Texto sobre la presentación.
+
