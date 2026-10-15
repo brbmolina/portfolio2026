@@ -13,59 +13,57 @@ npm run build     # comprueba tipos y genera dist/
 npm run preview   # sirve el build
 ```
 
+## Agregar o editar un proyecto
+
+Cada proyecto es una carpeta en `src/content/projects/` con un `index.md` y sus imágenes:
+
+```
+src/content/projects/
+  redesigning-catalog-for-merchants/
+    index.md
+    cover.png
+    flujo-opciones.png
+```
+
+1. Copia `src/content/projects/_plantilla` y renómbrala sin el `_` (minúsculas y guiones).
+   Las carpetas que empiezan con `_` se ignoran.
+2. Completa el encabezado: `title`, `company`, `period`, `icon` (star, clover, daisy, medallion
+   o bloom), `order` (posición en Work) y `cover` (opcional; sin cover se muestra un candado).
+3. Escribe el contenido. Se muestra en el mismo orden del archivo, de arriba hacia abajo:
+   - párrafos de texto separados por una línea en blanco (admiten **negrita**, *cursiva* y enlaces)
+   - imágenes, cada una en su propio párrafo: `![descripción](./archivo.png)`, siempre a ancho completo
+   - lo que esté entre `<!--` y `-->` es una nota y no se publica
+
+Para revisar el orden sin abrir el sitio, usa la vista previa de Markdown de VS Code (`Cmd+Shift+V`).
+Con `npm run dev` corriendo, el modal del proyecto se actualiza al guardar.
+
+`plugins/projectContent.ts` valida cada archivo al compilar: el build falla si falta un campo, si el
+`icon` no existe o si una imagen no está en la carpeta, y avisa si una imagen de la carpeta no se usa
+o no tiene descripción.
+
 ## Arquitectura
 
 ```
 src/
 ├── main.tsx                 Punto de entrada: monta el router y los estilos globales
-├── app/                     Router y layout raíz (header, footer, scroll)
-├── pages/                   Una página por ruta: Home, detalle de proyecto, 404
-├── sections/                Bloques de la home (Hero, Projects, Playground, Contact)
+├── app/                     Router y layout raíz
+├── pages/                   HomePage (Landing + Work)
+├── sections/                Landing (flores voladoras y selector de color), Work, AboutMe, ProjectModal
 ├── components/
-│   ├── layout/              Header, Footer
-│   └── ui/                  Piezas reutilizables y sin lógica de negocio (Section…)
-├── features/
-│   └── playground/          Sistema de widgets interactivos (ver abajo)
-├── content/                 TUS DATOS: perfil y proyectos, tipados
-└── styles/                  tokens.css (colores, espacios, tema claro/oscuro) y global.css
+│   ├── flowers/             Flores de Figma, sus nombres y el filtro de color
+│   ├── colorPicker/         Selector de color y utilidades de color
+│   └── modal/               Comportamiento común de los modales
+├── content/                 TUS DATOS: perfil (profile.ts) y proyectos (projects/)
+├── assets/figma/            Assets exportados desde Figma
+└── styles/                  tokens.css (colores, fuentes) y global.css
+plugins/                     Plugin de Vite que convierte los index.md de proyectos
 ```
 
-Reglas que mantienen el proyecto ordenado:
-
-- **El contenido vive en `content/`, no en los componentes.** Para editar textos o añadir un proyecto
-  solo tocas `profile.ts` / `projects.ts`.
-- **Dependencias en una sola dirección:** `pages → sections → features / components → content`.
-  Un componente de `ui/` nunca importa de `sections/`.
-- **Estilos con CSS Modules** (`Componente.module.css` junto a su componente) y todos los colores
-  salen de las variables de `styles/tokens.css`.
+- **El contenido vive en `content/`, no en los componentes.**
+- **Estilos con CSS Modules** (`Componente.module.css` junto a su componente); los colores salen de
+  las variables de `styles/tokens.css`.
 - Importa con el alias `@/` (`@/content/profile`) en lugar de rutas relativas largas.
-
-### Rutas
-
-| Ruta               | Página        |
-| ------------------ | ------------- |
-| `/`                | Home          |
-| `/proyectos/:slug` | Detalle       |
-| `*`                | 404           |
-
-### Playground: widgets interactivos
-
-Cada widget es una carpeta en `features/playground/widgets/` con tres archivos:
-
-- `schema.ts`: los parámetros ajustables (`range`, `toggle`, `color`, `select`)
-- `Componente.tsx`: recibe `params` ya tipados según el esquema y dibuja la interacción
-- `index.ts`: lo empaqueta con `defineWidget({ id, title, description, schema, Component })`
-
-`WidgetStage` guarda el estado de los parámetros y `ControlPanel` **genera los controles
-automáticamente** a partir del esquema, así que un widget nuevo no necesita escribir UI de controles.
-
-**Añadir un widget:**
-
-1. Copia la carpeta `widgets/DotField` y renómbrala.
-2. Cambia el esquema y el componente.
-3. Regístralo en `features/playground/registry.ts`.
-
-Las interacciones de arrastre y las animaciones usan [Motion](https://motion.dev) (`motion/react`).
+- Las animaciones y el arrastre usan [Motion](https://motion.dev) (`motion/react`).
 
 ## Despliegue
 

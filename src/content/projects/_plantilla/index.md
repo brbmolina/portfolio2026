@@ -1,0 +1,34 @@
+---
+title: Nombre del proyecto
+company: Equipo o empresa
+period: 2025 - 2026
+# icon: la flor del proyecto. Opciones: star, clover, daisy, medallion, bloom
+icon: star
+# order: posición en la lista de Work (1 = primero)
+order: 6
+# cover: imagen principal (opcional). Sin cover, la tarjeta muestra un candado
+cover: ./cover.png
+---
+
+<!--
+  CÓMO USAR ESTA PLANTILLA
+  1. Copia la carpeta _plantilla y renómbrala con el nombre del proyecto,
+     en minúsculas y con guiones (ej. nuevo-checkout). Sin el _ inicial.
+  2. Pon las imágenes en la misma carpeta y completa el encabezado de arriba.
+  3. Escribe el contenido abajo. Se muestra en el mismo orden, de arriba hacia abajo:
+     - Párrafos de texto, separados por una línea en blanco.
+     - Imágenes, cada una sola en su propio párrafo: ![descripción](./archivo.png)
+       Siempre se muestran a ancho completo.
+     - Dentro del texto puedes usar **negrita**, *cursiva* y [enlaces](https://ejemplo.com).
+  Lo que está entre estos símbolos de comentario no se publica.
+-->
+
+Texto de introducción: qué problema había y cuál fue tu rol.
+
+![Descripción de la primera imagen](./imagen-1.png)
+
+Texto que explica el proceso o las decisiones de diseño.
+
+![Descripción de la segunda imagen](./imagen-2.png)
+
+Resultados y aprendizajes.

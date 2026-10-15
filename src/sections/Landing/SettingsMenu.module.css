@@ -1,0 +1,37 @@
+.button {
+  display: block;
+  width: 28.003px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.button:hover {
+  transform: scale(1.08);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.panel {
+  position: fixed;
+  /* Sobre las flores (50) y bajo los modales (100) */
+  z-index: 60;
+  width: min(352px, calc(100vw - 16px));
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 32px rgb(35 23 5 / 0.26);
+  transform-origin: top right;
+}
