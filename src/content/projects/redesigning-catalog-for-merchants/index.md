@@ -11,7 +11,10 @@ cover: ./cover.png
 
 Texto sobre el prototipo.
 
-![Prototipo del nuevo flujo de opciones](./prototipo1.mp4)
+![Prototipo del nuevo flujo de opciones](./prototipo1menu.mp4)
 
 Texto sobre la presentación.
 
+![Descripción de la primera imagen](./Customizations1.png)
+
+Texto que explica el proceso o las decisiones de diseño.
