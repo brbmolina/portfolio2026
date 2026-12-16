@@ -75,8 +75,27 @@
   align-items: flex-start;
   min-height: 0;
   padding-right: 16px;
+  /* Aire al final del texto antes del borde del modal */
+  padding-bottom: 48px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* Barra de scroll delgada y gris suave, sin fondo */
+  scrollbar-width: thin;
+  scrollbar-color: #d9d9d9 transparent;
+}
+
+/* Safari (no soporta scrollbar-color) */
+.content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #d9d9d9;
 }
 
 .photo {
@@ -127,6 +146,5 @@
 
   .bio {
     flex-basis: auto;
-    padding-bottom: 28px;
   }
 }
