@@ -2,7 +2,7 @@
 title: Image enhancement with AI
 company: Uber Eats Manager
 period: 2026
-icon: star
+category: product-design
 order: 1
 # Sin cover: proyecto confidencial, la tarjeta muestra un candado
 ---

@@ -2,7 +2,7 @@
 title: Designing for brand ownership management
 company: Catalog Quality - Uber
 period: 2025
-icon: daisy
+category: product-design
 order: 3
 cover: ./cover.png
 ---

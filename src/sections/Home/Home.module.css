@@ -1,0 +1,244 @@
+.home {
+  --pad-x: clamp(1rem, 4.6vw, 70px);
+
+  max-width: 1512px;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 3.7vw, 56px) var(--pad-x) clamp(2rem, 5vw, 74px);
+  color: var(--text);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo img {
+  display: block;
+  width: 135.399px;
+  height: 27.552px;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  /* En el diseño el menú termina un poco antes que la grilla */
+  margin-right: clamp(0px, 1vw, 15px);
+}
+
+.navLink {
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.611;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--text);
+}
+
+/* ---------- Presentación ---------- */
+
+.intro {
+  max-width: 720.792px;
+  margin-top: 27.7px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  font-variation-settings: 'opsz' 14;
+  font-feature-settings: 'salt' 1, 'ss04' 1;
+  line-height: 1.5;
+  letter-spacing: -0.352px;
+}
+
+/* ---------- Pestañas ---------- */
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(2.5rem, 8vw, 122px);
+}
+
+.tab {
+  min-width: 108px;
+  height: 30.067px;
+  padding: 0 10px;
+  border: 1px solid #d9d9d9;
+  border-radius: 16px;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tab:hover {
+  border-color: var(--text-soft);
+}
+
+.tab[aria-pressed='true'] {
+  border-color: #000;
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Grilla de proyectos ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px 15px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 676.323 / 438;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* La imagen llena toda la tarjeta; si su proporción es distinta, se recorta por los bordes */
+.cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* ---------- Hover: franja con título y empresa ---------- */
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  /* Franja de 107px sobre 438px de alto, de transparente a negro al 36% */
+  height: 24.43%;
+  padding: 0 23px 24px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0), rgb(0 0 0 / 0.36));
+  backdrop-filter: blur(4.5px);
+  -webkit-backdrop-filter: blur(4.5px);
+  color: #fff;
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.captionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  text-transform: uppercase;
+}
+
+.captionCompany {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 21px;
+  text-transform: uppercase;
+}
+
+.card:hover .caption,
+.card:focus-visible .caption {
+  opacity: 1;
+}
+
+/* En pantallas táctiles no hay hover: el título se muestra siempre */
+@media (hover: none) {
+  .caption {
+    opacity: 1;
+  }
+}
+
+.card:hover .cover {
+  transform: scale(1.03);
+}
+
+.lock {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 51.546px;
+  height: 51.546px;
+  transform: translate(-50%, -50%);
+}
+
+.navLink:focus-visible,
+.tab:focus-visible,
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.empty {
+  margin-top: 30px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* En pantallas angostas el menú y las pestañas se compactan para caber en una línea */
+@media (max-width: 480px) {
+  .nav {
+    gap: 16px;
+    margin-right: 0;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tab {
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover,
+  .caption,
+  .tab,
+  .navLink {
+    transition: none;
+  }
+}

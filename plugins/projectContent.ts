@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'
 import type { Plugin } from 'vite'
-import { FLOWER_NAMES } from '../src/components/flowers/names'
+import { CATEGORIES } from '../src/content/categories'
 
 /**
  * Convierte cada `src/content/projects/<slug>/index.md` en un módulo con los datos del proyecto
@@ -9,7 +9,8 @@ import { FLOWER_NAMES } from '../src/components/flowers/names'
  * de arriba hacia abajo, para que todos los proyectos tengan la misma estructura.
  *
  * Validaciones:
- * - error: falta un campo obligatorio, `icon` no existe, `order` no es un número,
+ * - error: falta un campo obligatorio, una `category` no existe, `order` no es un número,
+ *   `color` no es un color hex,
  *   una imagen o video referenciado no existe, comparte párrafo con texto o es .mov/.avi
  * - aviso: una imagen o video de la carpeta no se usa, no tiene descripción,
  *   o un video pesa más de 10 MB
@@ -23,7 +24,7 @@ const VIDEO_EXTENSIONS = new Set(['.mp4', '.webm'])
 /** Formatos de video que no todos los navegadores reproducen: se pide exportarlos como MP4 */
 const UNSUPPORTED_VIDEO = new Set(['.mov', '.avi', '.mkv', '.m4v'])
 const MAX_VIDEO_MB = 10
-const REQUIRED_FIELDS = ['title', 'company', 'period', 'icon', 'order'] as const
+const REQUIRED_FIELDS = ['title', 'company', 'period', 'category', 'order'] as const
 
 interface Span {
   text: string
@@ -48,7 +49,7 @@ export function projectContent(): Plugin {
 
       // ---------- Encabezado (entre las líneas ---) ----------
       const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
-      if (!frontmatter) fail('falta el encabezado entre líneas --- con title, company, period, icon y order')
+      if (!frontmatter) fail('falta el encabezado entre líneas --- con title, company, period, category y order')
 
       const fields: Record<string, string> = {}
       for (const line of frontmatter![1].split(/\r?\n/)) {
@@ -61,8 +62,16 @@ export function projectContent(): Plugin {
       for (const field of REQUIRED_FIELDS) {
         if (!fields[field]) fail(`falta el campo "${field}" en el encabezado`)
       }
-      if (!(FLOWER_NAMES as readonly string[]).includes(fields.icon)) {
-        fail(`icon "${fields.icon}" no existe; usa uno de: ${FLOWER_NAMES.join(', ')}`)
+      // category: una o más, separadas por coma (ej. "art, photography")
+      const validCategories = CATEGORIES.map((category) => category.id as string)
+      const categories = fields.category.split(',').map((value) => value.trim()).filter(Boolean)
+      for (const category of categories) {
+        if (!validCategories.includes(category)) {
+          fail(`category "${category}" no existe; usa una o más de: ${validCategories.join(', ')}`)
+        }
+      }
+      if (fields.color && !/^#[0-9a-f]{6}$/i.test(fields.color)) {
+        fail(`color "${fields.color}" no es válido; usa un color hex como #EDFAF1`)
       }
       const order = Number(fields.order)
       if (!Number.isFinite(order)) fail(`order debe ser un número (está "${fields.order}")`)
@@ -133,7 +142,8 @@ export function projectContent(): Plugin {
         `title: ${JSON.stringify(fields.title)}`,
         `company: ${JSON.stringify(fields.company)}`,
         `period: ${JSON.stringify(fields.period)}`,
-        `icon: ${JSON.stringify(fields.icon)}`,
+        `categories: ${JSON.stringify(categories)}`,
+        `color: ${fields.color ? JSON.stringify(fields.color) : 'undefined'}`,
         `order: ${order}`,
         `cover: ${cover ?? 'undefined'}`,
         `blocks: [${blocks.join(', ')}]`,

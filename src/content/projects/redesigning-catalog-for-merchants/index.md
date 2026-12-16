@@ -2,7 +2,7 @@
 title: Enhancing menu experience for Merchants
 company: Uber Eats Manager - Uber
 period: 2025 - 2026
-icon: clover
+category: product-design
 order: 2
 cover: ./cover.png
 ---
@@ -18,3 +18,5 @@ Texto sobre la presentación.
 ![Descripción de la primera imagen](./Customizations1.png)
 
 Texto que explica el proceso o las decisiones de diseño.
+
+![Prototipo del nuevo flujo de opciones](./advanced.mp4)

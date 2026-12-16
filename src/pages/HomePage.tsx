@@ -1,13 +1,5 @@
-import { Landing } from '@/sections/Landing/Landing'
-import { FlyingFlowers } from '@/sections/Landing/FlyingFlowers'
-import { Work } from '@/sections/Work/Work'
+import { Home } from '@/sections/Home/Home'
 
 export function HomePage() {
-  return (
-    <>
-      <Landing />
-      <Work />
-      <FlyingFlowers />
-    </>
-  )
+  return <Home />
 }

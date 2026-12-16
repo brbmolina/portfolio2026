@@ -2,7 +2,7 @@
 title: Photography, art, sound and electronics
 company: Side projects
 period: 2018 - 2026
-icon: bloom
+category: art, photography
 order: 5
 cover: ./cover.png
 ---

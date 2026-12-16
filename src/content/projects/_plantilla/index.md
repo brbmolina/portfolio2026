@@ -2,9 +2,12 @@
 title: Nombre del proyecto
 company: Equipo o empresa
 period: 2025 - 2026
-# icon: la flor del proyecto. Opciones: star, clover, daisy, medallion, bloom
-icon: star
-# order: posición en la lista de Work (1 = primero)
+# category: pestaña(s) donde aparece. Opciones: product-design, art, photography
+# (puedes poner varias separadas por coma: art, photography)
+category: product-design
+# color: fondo de la tarjeta (opcional). Sin color, se usa la paleta del diseño
+# color: #EDFAF1
+# order: posición en la grilla de la home (1 = primero)
 order: 6
 # cover: imagen principal (opcional). Sin cover, la tarjeta muestra un candado
 cover: ./cover.png

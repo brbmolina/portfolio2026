@@ -1,11 +1,14 @@
-import type { FlowerName } from '@/components/flowers/names'
+import type { CategoryId } from './categories'
 
 export interface Profile {
   name: string
-  greeting: string
-  role: string
-  location: string
-  about: string
+  /** Presentación de la home, un párrafo por elemento */
+  intro: string[]
+  /**
+   * Texto del modal About me: un bloque por párrafo (separados por una línea en blanco).
+   * Dentro de un bloque, \n es un salto de línea y *texto* va en cursiva.
+   */
+  about: string[]
   email: string
   links: { label: string; url: string }[]
 }
@@ -33,10 +36,12 @@ export interface Project {
   company: string
   /** Periodo, ej. "2025 - 2026" */
   period: string
-  /** Flor que acompaña al proyecto en la lista de Work */
-  icon: FlowerName
-  /** Posición en la lista de Work (1 = primero) */
+  /** Pestañas en que aparece el proyecto (una o más) */
+  categories: CategoryId[]
+  /** Posición en la grilla de la home (1 = primero) */
   order: number
+  /** Color de fondo de la tarjeta; si falta, se usa la paleta del diseño */
+  color?: string
   /** Imagen de portada; sin ella la tarjeta muestra un candado */
   cover?: string
   /** Texto, imágenes y videos del caso, en orden */

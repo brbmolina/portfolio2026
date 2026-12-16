@@ -13,8 +13,9 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  width: min(1037px, 100%);
-  min-height: min(520px, 100%);
+  width: min(935px, 100%);
+  /* Alto fijo del diseño (Figma 118:493); el texto hace scroll dentro del modal */
+  height: min(625px, calc(100svh - 2 * var(--gutter)));
   padding: 22px 36px;
   overflow: hidden;
   border-radius: 28px;
@@ -23,6 +24,9 @@
 }
 
 .header {
+  flex: none;
+  /* Alto del encabezado del diseño: el contenido parte 80px bajo el borde superior */
+  min-height: 42px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -66,9 +70,13 @@
 
 .content {
   display: flex;
+  flex: 1;
   gap: 32px;
   align-items: flex-start;
+  min-height: 0;
   padding-right: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .photo {
@@ -80,22 +88,30 @@
 }
 
 .bio {
-  flex: 1 0 0;
+  flex: 0 1 593.829px;
   min-width: 0;
   font-family: var(--font-body);
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 500;
   font-variation-settings: 'opsz' 14;
   font-feature-settings: 'salt' 1, 'ss04' 1;
   line-height: 1.5;
-  letter-spacing: -0.44px;
-  color: var(--text-body);
+  letter-spacing: -0.352px;
+  color: var(--text);
+}
+
+/* Un bloque por párrafo, separados por una línea en blanco; \n dentro de un bloque es salto de línea */
+.bio p {
+  white-space: pre-line;
+}
+
+.bio p + p {
+  margin-top: 24px;
 }
 
 @media (max-width: 800px) {
   .modal {
-    min-height: 0;
-    padding: 20px 24px 28px;
+    padding: 20px 24px 0;
   }
 
   .content {
@@ -110,6 +126,7 @@
   }
 
   .bio {
-    font-size: 18px;
+    flex-basis: auto;
+    padding-bottom: 28px;
   }
 }

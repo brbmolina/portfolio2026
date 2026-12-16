@@ -49,7 +49,11 @@ export function AboutMe({ open, onClose }: Props) {
 
             <div className={styles.content}>
               <img src={photo} alt={`Foto de ${profile.name}`} className={styles.photo} />
-              <p className={styles.bio}>{profile.about}</p>
+              <div className={styles.bio}>
+                {profile.about.map((block) => (
+                  <p key={block}>{withItalics(block)}</p>
+                ))}
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -57,4 +61,9 @@ export function AboutMe({ open, onClose }: Props) {
     </AnimatePresence>,
     document.body,
   )
+}
+
+/** Pone en cursiva el texto entre asteriscos: *así* */
+function withItalics(text: string) {
+  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part))
 }
