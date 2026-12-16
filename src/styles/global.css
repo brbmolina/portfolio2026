@@ -6,6 +6,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Reserva siempre el espacio de la barra de scroll: al abrir un modal (que bloquea el scroll)
+     la página de fondo no cambia de ancho ni salta */
+  scrollbar-gutter: stable;
 }
 
 body {

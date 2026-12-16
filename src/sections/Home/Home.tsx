@@ -64,12 +64,14 @@ export function Home() {
         ))}
       </div>
 
-      <motion.ul className={styles.grid} layout>
+      {/* El reacomodo animado solo corre al cambiar de pestaña, no ante otros cambios de tamaño */}
+      <motion.ul className={styles.grid} layout layoutDependency={category}>
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((project, i) => (
             <motion.li
               key={project.slug}
               layout
+              layoutDependency={category}
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.97 }}
