@@ -1,11 +1,12 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { profile } from '@/content/profile'
-import { projects } from '@/content/projects'
+import { projects, projectText } from '@/content/projects'
 import { CARD_COLORS, CATEGORIES, type CategoryId } from '@/content/categories'
 import type { Project } from '@/content/types'
 import { AboutMe } from '@/sections/AboutMe/AboutMe'
 import { ProjectModal } from '@/sections/ProjectModal/ProjectModal'
+import { LANGUAGES, useLanguage } from '@/i18n/language'
 import logo from '@/assets/figma/logo-barbs.svg'
 import lock from '@/assets/figma/lock.svg'
 import styles from './Home.module.css'
@@ -14,6 +15,7 @@ const linkedin = profile.links.find((link) => link.label === 'LinkedIn')
 
 /** Home: presentación, pestañas por categoría y grilla de proyectos (frame Figma 116:373) */
 export function Home() {
+  const { lang, setLang, t } = useLanguage()
   const [category, setCategory] = useState<CategoryId>('product-design')
   const [aboutOpen, setAboutOpen] = useState(false)
   const [openProject, setOpenProject] = useState<Project | null>(null)
@@ -30,7 +32,7 @@ export function Home() {
         </h1>
         <nav className={styles.nav}>
           <button type="button" className={styles.navLink} onClick={() => setAboutOpen(true)}>
-            About me
+            {t.aboutMe}
           </button>
           {linkedin && (
             <a href={linkedin.url} target="_blank" rel="noreferrer" className={styles.navLink}>
@@ -39,18 +41,37 @@ export function Home() {
           )}
           {/* CV: el destino se define más adelante */}
           <button type="button" className={styles.navLink}>
-            CV
+            {t.cv}
           </button>
+
+          {/* Selector de idioma: ES / EN */}
+          <div className={styles.languages} role="group" aria-label={t.language}>
+            {LANGUAGES.map((code, i) => (
+              <span key={code} className={styles.languageItem}>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                <button
+                  type="button"
+                  lang={code}
+                  className={styles.language}
+                  aria-pressed={lang === code}
+                  title={code === 'es' ? 'Español' : 'English'}
+                  onClick={() => setLang(code)}
+                >
+                  {code}
+                </button>
+              </span>
+            ))}
+          </div>
         </nav>
       </header>
 
       <div className={styles.intro}>
-        {profile.intro.map((paragraph) => (
+        {profile.intro[lang].map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
       </div>
 
-      <div className={styles.tabs} role="group" aria-label="Categorías de proyectos">
+      <div className={styles.tabs} role="group" aria-label={t.categoriesLabel}>
         {CATEGORIES.map(({ id, label }) => (
           <button
             key={id}
@@ -59,7 +80,7 @@ export function Home() {
             aria-pressed={category === id}
             onClick={() => setCategory(id)}
           >
-            {label}
+            {label[lang]}
           </button>
         ))}
       </div>
@@ -87,7 +108,7 @@ export function Home() {
         </AnimatePresence>
       </motion.ul>
 
-      {visible.length === 0 && <p className={styles.empty}>Pronto habrá proyectos en esta categoría.</p>}
+      {visible.length === 0 && <p className={styles.empty}>{t.emptyCategory}</p>}
 
       <AboutMe open={aboutOpen} onClose={closeAbout} />
       <ProjectModal project={openProject} onClose={closeProject} />
@@ -103,12 +124,14 @@ interface CardProps {
 
 /** Tarjeta de proyecto: la imagen llena la tarjeta; el título aparece al hacer hover */
 function ProjectCard({ project, color, onOpen }: CardProps) {
+  const { lang } = useLanguage()
+  const { title, company, period } = projectText(project, lang)
   return (
     <button
       type="button"
       className={styles.card}
       style={{ backgroundColor: color }}
-      aria-label={`${project.title} — ${project.company}, ${project.period}`}
+      aria-label={`${title} — ${company}, ${period}`}
       onClick={onOpen}
     >
       {project.cover ? (
@@ -119,8 +142,8 @@ function ProjectCard({ project, color, onOpen }: CardProps) {
 
       {/* Al hacer hover: franja oscura difuminada con el título y la empresa (frame Figma 116:412) */}
       <span className={styles.caption} aria-hidden="true">
-        <span className={styles.captionTitle}>{project.title}</span>
-        <span className={styles.captionCompany}>{project.company}</span>
+        <span className={styles.captionTitle}>{title}</span>
+        <span className={styles.captionCompany}>{company}</span>
       </span>
     </button>
   )

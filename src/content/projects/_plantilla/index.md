@@ -26,6 +26,9 @@ cover: ./cover.png
        Se reproducen solos, en bucle y sin sonido. Usa .mp4 (H.264), idealmente
        de menos de 10 MB.
      - Dentro del texto puedes usar **negrita**, *cursiva* y [enlaces](https://ejemplo.com).
+  4. Este archivo es la versión en inglés. Para la versión en español, completa
+     index.es.md (también está en esta plantilla). Si no existe, el sitio en español
+     muestra el texto en inglés.
   Lo que está entre estos símbolos de comentario no se publica.
 -->
 

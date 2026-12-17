@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import type { Project, TextSpan } from '@/content/types'
 import { useModal } from '@/components/modal/useModal'
+import { useLanguage } from '@/i18n/language'
+import { projectText } from '@/content/projects'
 import closeIcon from '@/assets/figma/close-round.svg'
 import lock from '@/assets/figma/lock.svg'
 import { ProjectVideo } from './ProjectVideo'
@@ -16,11 +18,13 @@ interface Props {
 /** Panel de detalle de un proyecto que sube desde abajo (frame Figma 58:454) */
 export function ProjectModal({ project, onClose }: Props) {
   const closeRef = useModal(project !== null, onClose)
+  const { lang, t } = useLanguage()
+  const text = project && projectText(project, lang)
 
-  // Portal al body para quedar sobre todas las capas (Work, flores voladoras)
+  // Portal al body para quedar sobre todas las capas
   return createPortal(
     <AnimatePresence>
-      {project && (
+      {project && text && (
         <motion.div
           className={styles.backdrop}
           onClick={onClose}
@@ -43,27 +47,27 @@ export function ProjectModal({ project, onClose }: Props) {
             <header className={styles.header}>
               <div>
                 <h2 id="project-modal-title" className={styles.title}>
-                  {project.title}
+                  {text.title}
                 </h2>
-                <p className={styles.company}>{project.company}</p>
-                <p className={styles.period}>{project.period}</p>
+                <p className={styles.company}>{text.company}</p>
+                <p className={styles.period}>{text.period}</p>
               </div>
               <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
-                <img src={closeIcon} alt="Cerrar" />
+                <img src={closeIcon} alt={t.close} />
               </button>
             </header>
 
             <div className={project.cover ? styles.hero : `${styles.hero} ${styles.heroLocked}`}>
               {project.cover ? (
-                <img src={project.cover} alt={`Vista del proyecto ${project.title}`} className={styles.cover} />
+                <img src={project.cover} alt={t.projectView(text.title)} className={styles.cover} />
               ) : (
-                <img src={lock} alt="Proyecto confidencial" className={styles.lock} />
+                <img src={lock} alt={t.confidential} className={styles.lock} />
               )}
             </div>
 
             {/* Contenido del caso: texto, imágenes y videos en el orden de su index.md */}
-            {project.blocks.length > 0 ? (
-              project.blocks.map((block, i) =>
+            {text.blocks.length > 0 ? (
+              text.blocks.map((block, i) =>
                 block.type === 'image' ? (
                   <img key={i} src={block.src} alt={block.alt} className={styles.image} loading="lazy" />
                 ) : block.type === 'video' ? (

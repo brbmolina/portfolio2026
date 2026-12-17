@@ -9,14 +9,14 @@ cover: ./cover.png
 
 <!-- Contenido pendiente: escribe aquí el texto y las imágenes del caso (ver _plantilla) -->
 
-Texto sobre el prototipo.
+Text about the prototype.
 
-![Prototipo del nuevo flujo de opciones](./prototipo1menu.mp4)
+![Prototype of the new options flow](./prototipo1menu.mp4)
 
-Texto sobre la presentación.
+Text about the presentation.
 
-![Descripción de la primera imagen](./Customizations1.png)
+![Description of the first image](./Customizations1.png)
 
-Texto que explica el proceso o las decisiones de diseño.
+Text explaining the process or the design decisions.
 
-![Prototipo del nuevo flujo de opciones](./advanced.mp4)
+![Prototype of the new options flow](./advanced.mp4)

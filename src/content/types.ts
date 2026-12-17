@@ -1,14 +1,15 @@
 import type { CategoryId } from './categories'
+import type { Localized } from '@/i18n/language'
 
 export interface Profile {
   name: string
-  /** Presentación de la home, un párrafo por elemento */
-  intro: string[]
+  /** Presentación de la home, un párrafo por elemento, en cada idioma */
+  intro: Localized<string[]>
   /**
    * Texto del modal About me: un bloque por párrafo (separados por una línea en blanco).
-   * Dentro de un bloque, \n es un salto de línea y *texto* va en cursiva.
+   * Dentro de un bloque, \n es un salto de línea y *texto* va en cursiva. Uno por idioma.
    */
-  about: string[]
+  about: Localized<string[]>
   email: string
   links: { label: string; url: string }[]
 }
@@ -27,7 +28,18 @@ export type ProjectBlock =
   | { type: 'image'; src: string; alt: string }
   | { type: 'video'; src: string; alt: string }
 
-/** Un proyecto; se escribe en src/content/projects/<slug>/index.md */
+/** Textos de un proyecto que cambian según el idioma */
+export interface ProjectText {
+  title: string
+  company: string
+  period: string
+  blocks: ProjectBlock[]
+}
+
+/**
+ * Un proyecto; se escribe en src/content/projects/<slug>/index.md (inglés).
+ * La versión en español va en index.es.md, en la misma carpeta (opcional).
+ */
 export interface Project {
   /** Nombre de la carpeta del proyecto */
   slug: string
@@ -46,4 +58,6 @@ export interface Project {
   cover?: string
   /** Texto, imágenes y videos del caso, en orden */
   blocks: ProjectBlock[]
+  /** Versión en español (de index.es.md); lo que falte se toma del inglés */
+  es?: ProjectText
 }

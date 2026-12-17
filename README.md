@@ -38,6 +38,19 @@ src/content/projects/
      y sin sonido mientras están a la vista. Usa `.mp4` (H.264) de menos de 10 MB
    - lo que esté entre `<!--` y `-->` es una nota y no se publica
 
+### Español e inglés
+
+El sitio tiene un selector **ES / EN** en el menú. La primera vez se muestra en el idioma del
+navegador y después recuerda la elección del visitante.
+
+- `index.md` es la versión en **inglés** del proyecto.
+- `index.es.md` (opcional, en la misma carpeta) es la versión en **español**: en su encabezado solo
+  van `title`, `company` y `period`, y el cuerpo sigue las mismas reglas que `index.md` (con las
+  mismas imágenes). Lo que falte —un campo o el cuerpo entero— se muestra en inglés.
+- Tu presentación y el texto de About me están en `src/content/profile.ts`, con una versión `en` y
+  otra `es`; las pestañas, en `src/content/categories.ts`.
+- Los textos de la interfaz (botones, etiquetas, mensajes) están en `src/i18n/strings.ts`.
+
 Para revisar el orden sin abrir el sitio, usa la vista previa de Markdown de VS Code (`Cmd+Shift+V`).
 Con `npm run dev` corriendo, el modal del proyecto se actualiza al guardar.
 
@@ -56,6 +69,7 @@ src/
 ├── components/
 │   └── modal/               Comportamiento común de los modales
 ├── content/                 TUS DATOS: perfil (profile.ts), categorías (categories.ts) y proyectos (projects/)
+├── i18n/                    Idioma (español/inglés): selector, textos de la interfaz (strings.ts)
 ├── assets/figma/            Assets exportados desde Figma
 └── styles/                  tokens.css (colores, fuentes) y global.css
 plugins/                     Plugin de Vite que convierte los index.md de proyectos

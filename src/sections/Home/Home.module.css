@@ -11,9 +11,15 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 12px 1rem;
+}
+
+/* El logo mantiene su tamaño: si no cabe todo, el menú pasa a la línea de abajo */
+.logo {
+  flex: none;
 }
 
 .logo img {
@@ -45,6 +51,42 @@
 }
 
 .navLink:hover {
+  color: var(--text);
+}
+
+/* Selector de idioma ES / EN: el idioma activo en negro, el otro suave */
+.languages {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.611;
+  color: #b3b3b3;
+}
+
+.languageItem {
+  display: flex;
+  gap: 6px;
+  margin-left: 6px;
+}
+
+.languageItem:first-child {
+  margin-left: 0;
+}
+
+.language {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-transform: uppercase;
+  color: #b3b3b3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.language:hover,
+.language[aria-pressed='true'] {
   color: var(--text);
 }
 
@@ -219,7 +261,8 @@
     margin-right: 0;
   }
 
-  .navLink {
+  .navLink,
+  .languages {
     font-size: 14px;
   }
 

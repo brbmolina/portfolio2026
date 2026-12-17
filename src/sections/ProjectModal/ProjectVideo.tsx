@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
+import { useLanguage } from '@/i18n/language'
 import styles from './ProjectModal.module.css'
 
 /**
@@ -10,6 +11,7 @@ import styles from './ProjectModal.module.css'
 export function ProjectVideo({ src, alt }: { src: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduceMotion = useReducedMotion()
+  const { t } = useLanguage()
   const [playing, setPlaying] = useState(false)
   // Pausa elegida por el visitante: tiene prioridad sobre la reproducción automática
   const pausedByUser = useRef(false)
@@ -67,12 +69,12 @@ export function ProjectVideo({ src, alt }: { src: string; alt: string }) {
         <button
           type="button"
           className={styles.videoButton}
-          aria-label={playing ? 'Pausar video' : 'Reproducir video'}
+          aria-label={playing ? t.pauseVideo : t.playVideo}
           onClick={togglePlay}
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
         </button>
-        <button type="button" className={styles.videoButton} aria-label="Reiniciar video" onClick={restart}>
+        <button type="button" className={styles.videoButton} aria-label={t.restartVideo} onClick={restart}>
           <RestartIcon />
         </button>
       </div>

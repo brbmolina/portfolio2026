@@ -2,6 +2,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { profile } from '@/content/profile'
 import { useModal } from '@/components/modal/useModal'
+import { useLanguage } from '@/i18n/language'
 import photo from '@/assets/figma/about-photo.png'
 import closeIcon from '@/assets/figma/close-about.svg'
 import styles from './AboutMe.module.css'
@@ -11,11 +12,12 @@ interface Props {
   onClose: () => void
 }
 
-/** Modal "About me" que se abre desde el header de Work */
+/** Modal "About me" / "Sobre mí" que se abre desde el menú de la home */
 export function AboutMe({ open, onClose }: Props) {
   const closeRef = useModal(open, onClose)
+  const { lang, t } = useLanguage()
 
-  // Portal al body para quedar sobre todas las capas (Work, flores voladoras)
+  // Portal al body para quedar sobre todas las capas
   return createPortal(
     <AnimatePresence>
       {open && (
@@ -40,17 +42,17 @@ export function AboutMe({ open, onClose }: Props) {
           >
             <header className={styles.header}>
               <h2 id="about-me-title" className={styles.title}>
-                About me
+                {t.aboutMe}
               </h2>
               <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
-                <img src={closeIcon} alt="Cerrar" />
+                <img src={closeIcon} alt={t.close} />
               </button>
             </header>
 
             <div className={styles.content}>
-              <img src={photo} alt={`Foto de ${profile.name}`} className={styles.photo} />
+              <img src={photo} alt={t.photoOf(profile.name)} className={styles.photo} />
               <div className={styles.bio}>
-                {profile.about.map((block) => (
+                {profile.about[lang].map((block) => (
                   <p key={block}>{withItalics(block)}</p>
                 ))}
               </div>
